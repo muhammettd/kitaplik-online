@@ -17,7 +17,7 @@ public class LibraryServiceApplication {
 	}
 
 	// Feign Client Error Handling
-	@Bean
+	/*@Bean
 	public ErrorDecoder errorDecoder() {
 		return new RetreiveMessageErrorDecoder();
 	}
@@ -25,6 +25,6 @@ public class LibraryServiceApplication {
 	@Bean
 	Logger.Level feignLoggerLevel() {
 		return Logger.Level.FULL;
-	}
+	} */
 
 }
