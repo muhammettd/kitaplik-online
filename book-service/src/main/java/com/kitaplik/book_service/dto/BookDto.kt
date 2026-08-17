@@ -1,0 +1,29 @@
+package com.kitaplik.book_service.dto
+
+import com.kitaplik.book_service.model.Book
+
+
+data class BookDto @JvmOverloads constructor(
+
+    val id: BookIdDto? = null,
+    val title: String,
+    val bookYear: Int,
+    val author: String,
+    val pressName: String,
+    val isbn: String,
+) {
+    companion object {
+        @JvmStatic
+        fun convert(from: Book): BookDto {
+            return BookDto(
+                from.id?.let { BookIdDto.convertToDto(it,from.isbn) },
+                from.title,
+                from.bookYear,
+                from.author,
+                from.pressName,
+                from.isbn
+            )
+        }
+    }
+
+}
